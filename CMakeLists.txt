@@ -15,7 +15,7 @@ endif()
 
 # Ищем необходимые библиотеки
 find_package(GTest REQUIRED)
-find_package(SFML COMPONENTS graphics window system REQUIRED)
+find_package(SFML COMPONENTS Graphics Window System REQUIRED)
 
 include(FetchContent)
 FetchContent_Declare(
@@ -45,12 +45,16 @@ add_library(${PROJECT_NAME}_imp STATIC "${CMAKE_SOURCE_DIR}/src/main.cpp" ${SRC_
 target_include_directories(${PROJECT_NAME}_imp PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include
     ${stdexec_SOURCE_DIR}/include
-    ${SFML_INCLUDE_DIR}
+    #${SFML_INCLUDE_DIR}
 )
 message(STATUS "matplotplusplus_SOURCE_DIR = ${matplotplusplus_SOURCE_DIR}")
-target_link_libraries(${PROJECT_NAME}_imp PUBLIC
-    STDEXEC::stdexec
-    sfml-graphics sfml-window sfml-system)
+target_link_libraries(${PROJECT_NAME}_imp
+    PUBLIC
+        STDEXEC::stdexec
+        SFML::Graphics
+        SFML::Window
+        SFML::System
+)
 
 # Создаём исполняемый таргет и линкуем к нему статическую библиотеку
 add_executable(${PROJECT_NAME} "${CMAKE_SOURCE_DIR}/src/main.cpp")
