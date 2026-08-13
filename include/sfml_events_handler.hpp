@@ -25,33 +25,33 @@ public:
 
     private:
         void HandleEvents() {
-            sf::Event event;
-            while (window_.pollEvent(event)) {
-                switch (event.type) {
-                case sf::Event::Closed:
-                state_.should_exit = true;
-                break;
-
-                /* Ваш код здесь  */
-
-                default:
-                    break;
+            while (const auto event = window_.pollEvent()) {
+                if (event->is<sf::Event::Closed>()) {
+                    state_.should_exit = true;
+                } else if (const auto *key = event->getIf<sf::Event::KeyPressed>()) {
+                    HandleKeyPress(*key);
+                } else if (const auto *mouse = event->getIf<sf::Event::MouseButtonPressed>()) {
+                    HandleMousePress(*mouse);
+                } else if (const auto *mouse = event->getIf<sf::Event::MouseButtonReleased>()) {
+                    HandleMouseRelease(*mouse);
                 }
             }
         }
 
-        void HandleKeyPress(const sf::Event::KeyEvent &key) {
-            /* Ваш код здесь */
+        void HandleKeyPress(const sf::Event::KeyPressed &key) { /* Ваш код здесь */ }
+
+        void HandleMousePress(const sf::Event::MouseButtonPressed &mouse) {
+            if (mouse.button == sf::Mouse::Button::Left) {
+                state_.left_mouse_pressed = true;
+            } else if (mouse.button == sf::Mouse::Button::Right) {
+                state_.right_mouse_pressed = true;
+            }
         }
 
-        void HandleMousePress(const sf::Event::MouseButtonEvent &mouse) {
-            /* Ваш код здесь */
-        }
-
-        void HandleMouseRelease(const sf::Event::MouseButtonEvent &mouse) {
-            if (mouse.button == sf::Mouse::Left) {
+        void HandleMouseRelease(const sf::Event::MouseButtonReleased &mouse) {
+            if (mouse.button == sf::Mouse::Button::Left) {
                 state_.left_mouse_pressed = false;
-            } else if (mouse.button == sf::Mouse::Right) {
+            } else if (mouse.button == sf::Mouse::Button::Right) {
                 state_.right_mouse_pressed = false;
             }
         }
