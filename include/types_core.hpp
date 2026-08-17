@@ -34,6 +34,18 @@ struct ViewPort {
     [[nodiscard]] constexpr double height() const noexcept { return y_max - y_min; }
 };
 
+class FrameClock {
+public:
+    FrameClock() { Reset(); }
+
+    void Reset() noexcept { frame_start_ = std::chrono::steady_clock::now(); }
+
+    auto GetFrameTime() const noexcept { return std::chrono::steady_clock::now() - frame_start_; }
+
+private:
+    std::chrono::time_point<std::chrono::steady_clock> frame_start_;
+};
+
 struct AppState {
     ViewPort viewport;
     bool need_rerender{true};
@@ -49,18 +61,6 @@ struct AppState {
     static constexpr double AUTO_ZOOM_TARGET_Y = 0.1318259043124;
 
     static constexpr ViewPort INITIAL_VIEWPORT{-2.5, 1.5, -2.0, 2.0};
-};
-
-class FrameClock {
-public:
-    FrameClock() { Reset(); }
-
-    void Reset() noexcept { frame_start_ = std::chrono::steady_clock::now(); }
-
-    auto GetFrameTime() const noexcept { return std::chrono::steady_clock::now() - frame_start_; }
-
-private:
-    std::chrono::time_point<std::chrono::steady_clock> frame_start_;
 };
 
 class AvrTimeCounter {

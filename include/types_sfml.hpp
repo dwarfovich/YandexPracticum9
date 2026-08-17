@@ -17,7 +17,7 @@
 struct FrameBuffer {
     std::uint32_t width{};
     std::uint32_t height{};
-    std::vector<sf::Uint8> rgba;
+    std::vector<std::uint8_t> rgba;
 
     static FrameBuffer Make(std::uint32_t w, std::uint32_t h) {
         FrameBuffer fb;
@@ -42,14 +42,16 @@ struct SfmlState {
 
     FrameClock frame_clock;
 
-    explicit SfmlState(const RenderSettings &s)
+   explicit SfmlState(const RenderSettings &s)
         : render_settings(s),
-          window(sf::VideoMode{render_settings.width, render_settings.height}, "Mandelbrot Fractal"),
-          fb(FrameBuffer::Make(render_settings.width, render_settings.height)) {
+          window(sf::VideoMode{{render_settings.width, render_settings.height}}, "Mandelbrot Fractal"),
+          fb(FrameBuffer::Make(render_settings.width, render_settings.height)),
+          texture(sf::Vector2u{render_settings.width, render_settings.height}), sprite(texture) {
 
         window.setKeyRepeatEnabled(false);
 
-        texture.create(render_settings.width, render_settings.height);
-        sprite.setTexture(texture);
+        texture = sf::Texture{sf::Vector2u{render_settings.width, render_settings.height}};
+
+        sprite = sf::Sprite{texture};
     }
 };
